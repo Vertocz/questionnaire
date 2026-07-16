@@ -1,0 +1,63 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id          String   @id @default(cuid())
+  firstName   String
+  phone       String   @unique
+  createdAt   DateTime @default(now())
+
+  answers       Answer[]
+  guessesMade   Guess[]  @relation("guesser")
+  guessesAbout  Guess[]  @relation("target")
+}
+
+model Question {
+  id        String   @id @default(cuid())
+  text      String
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+
+  answers   Answer[]
+}
+
+model Answer {
+  id         String   @id @default(cuid())
+  userId     String
+  questionId String
+  text       String
+  updatedAt  DateTime @updatedAt
+
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  question   Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, questionId])
+}
+
+model Guess {
+  id            String   @id @default(cuid())
+  guesserId     String
+  targetUserId  String
+  guessedUserId String
+  createdAt     DateTime @default(now())
+
+  guesser       User     @relation("guesser", fields: [guesserId], references: [id], onDelete: Cascade)
+  target        User     @relation("target", fields: [targetUserId], references: [id], onDelete: Cascade)
+
+  @@unique([guesserId, targetUserId])
+}
+
+// Singleton row (id always 1) storing the current phase of the game:
+// 1 = remplissage des questionnaires
+// 2 = phase de devinettes
+// 3 = resultats reveles
+model GameState {
+  id    Int @id @default(1)
+  phase Int @default(1)
+}

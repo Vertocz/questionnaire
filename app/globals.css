@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+.disco-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-color: #f5ede0;
+  background-image:
+    radial-gradient(circle at 12% 20%, rgba(232, 100, 26, 0.16) 0, transparent 38%),
+    radial-gradient(circle at 88% 12%, rgba(107, 122, 58, 0.20) 0, transparent 40%),
+    radial-gradient(circle at 75% 82%, rgba(232, 100, 26, 0.12) 0, transparent 36%),
+    radial-gradient(circle at 15% 85%, rgba(107, 122, 58, 0.16) 0, transparent 38%),
+    radial-gradient(circle, rgba(43, 46, 31, 0.10) 1.5px, transparent 1.5px);
+  background-size: auto, auto, auto, auto, 26px 26px;
+}
+
+/* Carte "vinyle" : anneau de sillons concentriques autour du contenu central */
+.vinyl {
+  position: relative;
+  border-radius: 9999px;
+  background:
+    repeating-radial-gradient(
+      circle,
+      #2b2e1f 0px,
+      #2b2e1f 2px,
+      #33361f 2px,
+      #33361f 4px
+    );
+}
+
+.vinyl-label {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sparkle-dot {
+  position: absolute;
+  border-radius: 9999px;
+  background: #d4af37;
+  box-shadow: 0 0 8px 2px rgba(212, 175, 55, 0.7);
+}
+
+.focus-ring:focus-visible {
+  outline: 3px solid #e8641a;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
